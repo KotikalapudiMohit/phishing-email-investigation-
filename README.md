@@ -5,16 +5,21 @@ Subject: "Attention Dear Beneficiary" | File: First_Email.eml | Date: December 6
 1. Summary
 This technical investigation confirms with high confidence that the inbound message bearing the subject "Attention Dear Beneficiary" is a malicious phishing communication operating as an advance-fee (419) scam. A disciplined, 7-step email header and content analysis identified severe indicators of compromise across every layer of the message artifact:
 
+<img width="1630" height="776" alt="Screenshot 2026-12-27 114635" src="https://github.com/user-attachments/assets/638bde0d-6f36-4fb7-a7be-791ecc2d3263" />
 
 •	Identity Impersonation & Lures: Clear discrepancy between the display name ("Mrs Janet Yellen"), Canadian telecom domain (@sasktel.net), and consumer webmail reply targets (agentcynthiajamescontact01@gmail.com and usanewjamesfingerprint@gmail.com).
 •	Unrelated & Flagged Infrastructure: Originating server mail.yobow.cn (183.56.179.169) holds no authorization for the sender domain, was flagged as Suspicious on VirusTotal by LevelBlue, and carries an extensive record of reports on AbuseIPDB for email spam, phishing, and proxy abuse.
 •	Complete Authentication Failure: Evaluated as spf=softfail, dkim=none, dmarc=none, and composite authentication failure (compauth=fail reason=001).
 •	Fraudulent Body Content: Fabricated claims of $16,000,000.00 USD in COVID-19 relief funds packaged in luggage via Wells Fargo Bank, employing diplomatic delivery decoys.
+
+
 2. Findings (Step-by-Step Analysis)
+   
 Step 1: From vs. Reply-To Mismatch
 •	From Address: "Mrs Janet Yellen" <p.chambers@sasktel.net> — Demonstrates direct display name impersonation. The envelope domain (@sasktel.net) corresponds to a regional Canadian telecommunications provider, bearing no organizational alignment with the identity referenced in the display name.
 •	Reply-To Address: agentcynthiajamescontact01@gmail.com — Header redirection configured to route all victim replies away from the sending mailbox and directly to a free, unmonitored consumer webmail account.
 •	Assessment: A direct, irreconcilable divergence exists between the purported public official identity in the display name, the Canadian telecom sender envelope (@sasktel.net), and the free consumer webmail Reply-To target, confirming identity spoofing and social engineering lure tactics.
+
 Step 2: Nearest Received Header Analysis
 •	Earliest Inbound Relay: Internal message injection header indicates submission from User (localhost [127.0.0.1]) by mail.yobow.cn (Postfix) with SMTP ID 6414E20EB5FD.
 •	External Gateway Transfer: Handed off from originating host mail.yobow.cn (183.56.179.169) directly to perimeter filter DM6NAM04FT068.mail.protection.outlook.com.
@@ -53,6 +58,7 @@ Step 7: Main Message Body Analysis
 3. Conclusion
 Synthesis of all 7 analysis stages definitively proves that the investigated email is a confirmed advance-fee (419) phishing scam. The threat actor orchestrated high-profile display name impersonation ("Janet Yellen") over a spoofed legitimate telecom domain (sasktel.net), routed traffic through an anomalous origin server (mail.yobow.cn / 183.56.179.169) carrying a Suspicious VirusTotal rating and prior AbuseIPDB phishing reports, and failed every authentication verification standard (SPF SoftFail, DKIM=none, DMARC=none, compauth=fail). The fraudulent $16 million COVID-19 luggage lure serves purely to divert recipient communication to attacker-controlled Gmail addresses (agentcynthiajamescontact01@gmail.com and usanewjamesfingerprint@gmail.com).
 Given the unambiguous indicators of fraudulent intent and transport spoofing, this incident is categorized as a malicious phishing attempt requiring immediate technical remediation.
+
 4. Steps (Recommended Actions & Remediation)
 •	Quarantine & Block Indicators:
 o	Block malicious infrastructure: Blacklist IP 183.56.179.169 and host domain mail.yobow.cn across firewall and SEG rules, confirming threat intel correlation prior to broad blocking to prevent collateral disruption.
