@@ -5,8 +5,6 @@ Subject: "Attention Dear Beneficiary" | File: First_Email.eml | Date: December 6
 1. Summary
 This technical investigation confirms with high confidence that the inbound message bearing the subject "Attention Dear Beneficiary" is a malicious phishing communication operating as an advance-fee (419) scam. A disciplined, 7-step email header and content analysis identified severe indicators of compromise across every layer of the message artifact:
 
-<img width="1630" height="776" alt="Screenshot 2026-12-27 114635" src="https://github.com/user-attachments/assets/638bde0d-6f36-4fb7-a7be-791ecc2d3263" />
-
 •	Identity Impersonation & Lures: Clear discrepancy between the display name ("Mrs Janet Yellen"), Canadian telecom domain (@sasktel.net), and consumer webmail reply targets (agentcynthiajamescontact01@gmail.com and usanewjamesfingerprint@gmail.com).
 •	Unrelated & Flagged Infrastructure: Originating server mail.yobow.cn (183.56.179.169) holds no authorization for the sender domain, was flagged as Suspicious on VirusTotal by LevelBlue, and carries an extensive record of reports on AbuseIPDB for email spam, phishing, and proxy abuse.
 •	Complete Authentication Failure: Evaluated as spf=softfail, dkim=none, dmarc=none, and composite authentication failure (compauth=fail reason=001).
@@ -25,12 +23,13 @@ Step 2: Nearest Received Header Analysis
 •	External Gateway Transfer: Handed off from originating host mail.yobow.cn (183.56.179.169) directly to perimeter filter DM6NAM04FT068.mail.protection.outlook.com.
 •	Assessment: The physical sending infrastructure domain (mail.yobow.cn) is entirely unassociated with the sender domain (sasktel.net), establishing that the email was injected via an alien external host.
 
-
+<img width="1630" height="776" alt="Screenshot 2026-12-27 114635" src="https://github.com/user-attachments/assets/4204abb1-24fc-467a-bdc6-8365a8bdca84" />
 
 Step 3: VirusTotal Domain Reputation Check (mail.yobow.cn)
 •	Detection Score: 0/92 security vendors classified the domain as malicious on public feeds.
 •	Notable Threat Vendor Flag: While most visible engines returned a clean status, LevelBlue flagged mail.yobow.cn as Suspicious, underscoring suspicious behavioral history.
 
+<img width="1592" height="802" alt="Screenshot 2026-12-27 120945" src="https://github.com/user-attachments/assets/83336335-fbf5-4437-87aa-bc137a3d9d7d" />
 
 Step 4: Authentication Check — SPF SoftFail
 •	Received-SPF Evaluation: SoftFail (protection.outlook.com: domain of transitioning sasktel.net discourages use of 183.56.179.169 as permitted sender).
@@ -41,6 +40,8 @@ Step 5: Sender IP Reputation Check (183.56.179.169) — VirusTotal & AbuseIPDB
 •	AbuseIPDB Profile: Documented with 9 abuse reports across 8 distinct reporting entities, dating back to initial logging on November 9, 2023.
 •	Abuse Categorization: Highly concentrated in Email Spam, Phishing, Open Proxy, Exploited Host, Spoofing, Hacking, and Brute-Force.
 •	Notable Threat Intel Analyst Reports: Explicit entries highlight "Nigerian 419 Phishing Email Spam", "Email Subject: Thank you for helping out", "E-Mail SPAM - Cannot find your hostname", and notifications indicating "183.56.179.169 has been banned for [spam]".
+
+<img width="1526" height="781" alt="Screenshot 2026-12-27 122516" src="https://github.com/user-attachments/assets/e8828281-30aa-41ca-8f29-0121dcb67a26" />
 
 
 Step 6: Additional Authentication Checks — DKIM & DMARC
@@ -53,6 +54,8 @@ Step 7: Main Message Body Analysis
 •	Social Engineering Lure: Informs the recipient that their email address is among 15 selected beneficiaries to receive overdue "(COVID-19) funds" valuing $16,000,000.00 (Sixteen Millions USD) secured inside consignment luggage by "Wells Fargo Bank United States", with a PIN code release scheduled post-confirmation.
 •	Delivery Option Trap: Requests selection between two "diplomatic agents" for in-person parcel delivery, spotlighting "1. Diplomatic Agent Miss. Cynthia R. James" (Direct email: agentcynthiajamescontact01@gmail.com).
 •	 Assessment: Textbook 419 advance-fee fraud displaying poor grammatical mechanics, astronomical financial promises, institutional impersonation, and fraudulent diversion into unmonitored consumer webmail mailboxes.
+
+<img width="1531" height="795" alt="Screenshot 2026-12-27 123208" src="https://github.com/user-attachments/assets/51909292-c53d-46a8-a475-c08c00949b02" />
 
  
 3. Conclusion
